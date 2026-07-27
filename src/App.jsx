@@ -1,9 +1,7 @@
-import RegisterPage from "./features/auth/pages/RegisterPage";
-// import LoginPage from "./features/auth/pages/LoginPage";
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-  // Swap to <LoginPage /> to preview the login screen.
-  return <RegisterPage />;
+  return <AppRoutes />;
 }
 
 export default App;

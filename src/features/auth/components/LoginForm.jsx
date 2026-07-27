@@ -1,8 +1,8 @@
-// LoginForm — email/password login form (UI only).
-
 import PasswordInput from "./PasswordInput";
 import GoogleButton from "./GoogleButton";
 import { useState } from "react";
+import { loginUser } from "../api/auth.api";
+import { Link } from "react-router-dom";
 
 const inputClass =
   "w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500";
@@ -17,6 +17,8 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // const navigate = useNavigate();
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -25,16 +27,28 @@ function LoginForm() {
     }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setLoading(true);
     setError("");
 
-    if(!formData.email || !formData.password){
-      setError("Please fill all the fields.");
-      return;
-    }    
-  } 
+    try {
+      if (!formData.email || !formData.password) {
+        setError("Please fill all the fields.");
+        return;
+      }
+
+      const response = await loginUser(formData);
+      console.log(response);
+    }
+    catch (error) {
+      setError(error.response?.data?.message || "Something went wrong.");
+    }
+    finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="w-full max-w-md">
@@ -54,6 +68,8 @@ function LoginForm() {
             type="email"
             placeholder="alex@company.com"
             className={inputClass}
+            value={formData.email}
+            onChange={handleChange}
           />
         </div>
 
@@ -66,14 +82,20 @@ function LoginForm() {
               Forgot password?
             </a>
           </div>
-          <PasswordInput />
+          <PasswordInput value={formData.password} onChange={handleChange} />
         </div>
 
+        {error && (
+          <p className="text-sm text-red-500">
+            {error}
+          </p>
+        )}
         <button
+          disabled={loading}
           type="submit"
           className="w-full rounded-lg bg-[#0b1120] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0b1120]/90"
         >
-          Sign in
+          {loading ? "Signing in..." : "Sign in"}
         </button>
       </form>
 
@@ -90,9 +112,9 @@ function LoginForm() {
 
       <p className="mt-6 text-center text-sm text-slate-500">
         Don't have an account?{" "}
-        <a href="#" className="font-semibold text-indigo-600 hover:text-indigo-700">
+        <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
           Sign up here
-        </a>
+        </Link>
       </p>
     </div>
   );

@@ -1,1 +1,16 @@
-// AppRoutes.jsx — root router. Composes each feature's routes (authRoutes, ...).
+import {Routes, Route, Navigate} from "react-router-dom";
+
+import LoginPage from "../features/auth/pages/LoginPage";
+import RegisterPage from "../features/auth/pages/RegisterPage";
+
+function AppRoutes() {
+    return (
+        <Routes>
+            <Route path="/" element={<Navigate to="/login" />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+        </Routes>
+    );
+};
+
+export default AppRoutes;

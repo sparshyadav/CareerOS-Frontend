@@ -8,7 +8,7 @@ function AuthHero() {
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500">
           <div className="h-3.5 w-3.5 rounded-sm bg-white" />
         </div>
-        <span className="text-xl font-bold tracking-tight text-white">Applied.</span>
+        <span className="text-xl font-bold tracking-tight text-white">CareerOS</span>
       </div>
 
       {/* Heading */}
