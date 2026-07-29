@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* Toggle dark mode via a `.dark` class on <html> instead of prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --grid-line: rgba(31, 35, 40, 0.08);
+}
+
+.dark {
+  --grid-line: rgba(240, 246, 252, 0.08);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+}
