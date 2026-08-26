@@ -2,7 +2,9 @@ import PasswordInput from "./PasswordInput";
 import GoogleButton from "./GoogleButton";
 import { useState } from "react";
 import { loginUser } from "../api/auth.api";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { setUser } from "../redux/authSlice.js";
 
 const inputClass =
   "w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500";
@@ -17,7 +19,8 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -40,13 +43,15 @@ function LoginForm() {
       }
 
       const response = await loginUser(formData);
-      console.log(response);
+      const user = response.data?.data ?? response.data;
+      dispatch(setUser(user));
     }
     catch (error) {
       setError(error.response?.data?.message || "Something went wrong.");
     }
     finally {
       setLoading(false);
+      navigate("/");
     }
   }
 

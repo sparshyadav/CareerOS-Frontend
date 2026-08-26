@@ -2,7 +2,7 @@ import PasswordInput from "./PasswordInput";
 import GoogleButton from "./GoogleButton";
 import { useState } from "react";
 import { registerUser } from "../api/auth.api";
-import {useNavigate} from "react-router-dom";
+import {useNavigate, Link} from "react-router-dom";
 
 const inputClass =
   "w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500";
@@ -35,8 +35,6 @@ function RegisterForm() {
     setError("");
     try {
       if (!formData.email || !formData.password) {
-        console.log("HI");
-        console.log("FormData: ", formData);
         setError("Please fill all the fields.");
         return;
       }
@@ -126,9 +124,9 @@ function RegisterForm() {
 
       <p className="mt-6 text-center text-sm text-slate-500">
         Already have an account?{" "}
-        <a href="#" className="font-semibold text-indigo-600 hover:text-indigo-700">
+        <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
           Sign in here
-        </a>
+        </Link>
       </p>
     </div>
   );

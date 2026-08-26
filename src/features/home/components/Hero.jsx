@@ -1,5 +1,3 @@
-// Hero — headline, subcopy, primary CTA, and the feature-card strip.
-
 import { Link } from "react-router-dom";
 import {
   HiArrowRight,
@@ -27,7 +25,7 @@ const FEATURES = [
   },
 ];
 
-function Hero() {
+function Hero({user}) {
   return (
     <section className="mx-auto max-w-5xl px-6 pb-24 pt-20 text-center lg:px-8 lg:pt-28">
       <h1 className="mx-auto max-w-4xl text-5xl font-bold leading-[1.1] tracking-tight text-[#1f2328] sm:text-6xl lg:text-7xl dark:text-[#e6edf3]">
@@ -41,7 +39,7 @@ function Hero() {
 
       <div className="mt-10 flex items-center justify-center">
         <Link
-          to="/register"
+        to={user?"/dashboard" : "/register"}
           className="group inline-flex items-center gap-2 rounded-lg bg-[#1f2328] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#1f2328]/10 transition hover:bg-[#1f2328]/90 dark:bg-[#e6edf3] dark:text-[#0d1117] dark:shadow-black/30 dark:hover:bg-[#e6edf3]/90"
         >
           Start tracking free

@@ -1,1 +1,8 @@
-// store.js — root Redux store. configureStore combining all feature reducers (authReducer, ...).
+import { configureStore } from "@reduxjs/toolkit";
+import authReducer from "../features/auth/redux/authSlice.js";
+
+export const store = configureStore({
+    reducer: {
+        auth: authReducer
+    }
+});

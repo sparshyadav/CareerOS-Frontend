@@ -1,7 +1,6 @@
 // PasswordInput — presentational password field.
 
 function PasswordInput({ id = "password", placeholder = "••••••••", value, onChange }) {
-  console.log("Value: ", value);
   return (
     <input
       id={id}
